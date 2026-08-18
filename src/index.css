@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-editorial: #F7F5F2;
+    --paper: #FFFFFF;
+    --paper-subtle: #FAF8F5;
+    --ink-primary: #1A1A1A;
+    --ink-secondary: #5A5550;
+    --ink-muted: #8C857D;
+    --border-editorial: #E5E0D8;
+    --border-light: #EFECE6;
+    
+    --editorial-dark: #24201D;
+    --editorial-rust: #8B3A2B;
+    --editorial-forest: #235336;
+    --editorial-gold: #A67C52;
+    --editorial-amber: #B8860B;
+  }
+
+  .dark {
+    --bg-editorial: #141413;
+    --paper: #1E1D1B;
+    --paper-subtle: #252422;
+    --ink-primary: #F5F3EF;
+    --ink-secondary: #C5BFB8;
+    --ink-muted: #8A847E;
+    --border-editorial: #33312E;
+    --border-light: #2A2825;
+  }
+
+  body {
+    font-family: 'DM Sans', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1A1A1A;
+    background-color: #F7F5F2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    color: #F5F3EF;
+    background-color: #141413;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-serif-heading {
+    font-family: 'Playfair Display', 'Newsreader', 'DM Serif Display', 'Georgia', serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+/* Custom Editorial Ledger Aesthetics */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E0D8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.dark .editorial-card {
+  background-color: #1E1D1B;
+  border-color: #33312E;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.ledger-grid-bg {
+  background-image: linear-gradient(to right, rgba(36, 32, 29, 0.035) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(36, 32, 29, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ledger-ruled-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(139, 58, 43, 0.12) 31px,
+    rgba(139, 58, 43, 0.12) 32px
+  );
+}
+
+.receipt-perforation {
+  background: radial-gradient(circle, transparent, transparent 4px, #F7F5F2 4px, #F7F5F2);
+  background-size: 16px 16px;
+  background-position: -8px -8px;
+}
+
+.dark .receipt-perforation {
+  background: radial-gradient(circle, transparent, transparent 4px, #141413 4px, #141413);
+  background-size: 16px 16px;
+  background-position: -8px -8px;
+}
+
+.stamp-badge {
+  transform: rotate(-2.5deg);
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* Print Styles for Receipts */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    box-shadow: none !important;
+    border: 1px solid #1A1A1A !important;
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Duka Ledger",
+  "description": "Digital customer credit, debt management, and shop ledger system for Kenyan and African retail businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
